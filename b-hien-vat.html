@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mạch Nghề – Phương án B: Hiện vật</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --men:#E3EBE4;      /* men ngọc: page */
+    --su:#FAFBF8;       /* trắng sứ: surfaces */
+    --muc:#1D2A29;      /* mực xanh: text */
+    --nhat:#4B5A58;     /* muted text */
+    --lam:#2D4E8F;      /* lam Chu Đậu: action */
+    --dong:#A3722B;     /* đồng: small marks */
+    --coi:#7C9373;      /* cói sage */
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Archivo',system-ui,sans-serif;
+    --rail:248px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--men);color:var(--muc);font:400 1.0625rem/1.65 var(--sans);display:grid;grid-template-columns:var(--rail) 1fr}
+  h1,h2,h3,p,dl,dd,figure{margin:0}
+  a{color:inherit}
+  svg{display:block;max-width:100%}
+  :focus-visible{outline:3px solid var(--lam);outline-offset:3px}
+
+  /* ---------- left index rail ---------- */
+  .rail{position:sticky;top:0;height:100vh;padding:2rem 1.6rem;background:var(--su);display:flex;flex-direction:column;gap:2.4rem}
+  .brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;font:400 1.5rem/1 var(--serif)}
+  .logo{width:46px;height:46px;border:1.5px dashed var(--dong);display:grid;place-items:center;font-size:.64rem;line-height:1.15;text-align:center;color:var(--dong);flex:none}
+  .rail ol{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+  .rail a.nav{display:flex;align-items:center;gap:.8rem;padding:.5rem 0;text-decoration:none;color:var(--nhat);font-size:.98rem;transition:color .15s}
+  .rail a.nav::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--coi);flex:none;transition:background .15s,transform .15s}
+  .rail a.nav:hover{color:var(--muc)}
+  .rail a.nav[aria-current="true"]{color:var(--muc);font-weight:600}
+  .rail a.nav[aria-current="true"]::before{background:var(--dong);border-color:var(--dong);transform:scale(1.35)}
+  .rail .foot{margin-top:auto;font-size:.82rem;color:var(--nhat);line-height:1.5}
+
+  @media (max-width:980px){
+    body{grid-template-columns:1fr}
+    .rail{position:sticky;z-index:10;height:auto;flex-direction:row;align-items:center;gap:1.4rem;padding:.7rem 1.1rem;border-bottom:1px solid #cbd6cd;overflow:hidden}
+    .rail .brand{font-size:1.2rem}
+    .logo{width:36px;height:36px}
+    .rail nav{overflow-x:auto;scrollbar-width:none;flex:1}
+    .rail ol{display:flex;gap:1.1rem;white-space:nowrap}
+    .rail a.nav::before{display:none}
+    .rail .foot{display:none}
+  }
+
+  /* ---------- main ---------- */
+  main{min-width:0}
+  section{padding:6rem clamp(1.25rem,5vw,5rem)}
+  .inner{max-width:1000px;margin-inline:auto}
+  h2{font:300 clamp(2rem,4vw,3.2rem)/1.1 var(--serif);letter-spacing:-.015em;max-width:20ch}
+  .lede{color:var(--nhat);max-width:52ch;margin-top:1rem}
+
+  .btn{display:inline-block;padding:.9rem 1.5rem;background:var(--lam);color:var(--su);text-decoration:none;font:500 1rem/1 var(--sans);border:0;border-radius:2px;cursor:pointer;transition:background .15s}
+  .btn:hover{background:#223d71}
+  .btn.ghost{background:transparent;color:var(--lam);box-shadow:inset 0 0 0 1.5px var(--lam)}
+  .btn.ghost:hover{background:var(--lam);color:var(--su)}
+
+  /* plate = framed object with mat */
+  .plate{background:var(--su);padding:clamp(.8rem,1.6vw,1.4rem);box-shadow:0 1px 0 #cfd9d1}
+  .plate svg{width:100%;height:100%}
+  .label{margin-top:.9rem;font-size:.88rem;line-height:1.5;color:var(--nhat)}
+  .label strong{display:block;font:400 1.15rem/1.25 var(--serif);color:var(--muc);margin-bottom:.35rem}
+  .label dl{display:grid;grid-template-columns:auto 1fr;gap:.1rem .9rem}
+  .label dt{color:var(--dong);font-weight:500}
+  .ph-note{display:inline-block;font-size:.8rem;font-weight:500;color:var(--dong)}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100vh;padding-top:4rem;display:grid;align-items:center}
+  .hero .inner{width:100%;display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;align-items:start;max-width:1100px}
+  h1{grid-column:1/-1;grid-row:1;font:300 clamp(4.4rem,12.5vw,10.5rem)/.92 var(--serif);letter-spacing:-.04em;font-variation-settings:"opsz" 144;position:relative;z-index:2}
+  .hero .intro{grid-column:1/6;grid-row:2;margin-top:1.8rem}
+  .slogan{font:italic 300 clamp(1.5rem,2.6vw,2.1rem)/1.2 var(--serif)}
+  .hero .intro p.d{margin-top:1.1rem;color:var(--nhat)}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+  .hero figure{grid-column:7/-1;grid-row:1/3;margin-top:8.5rem;animation:unveil 1.3s cubic-bezier(.65,0,.2,1) .15s both}
+  .hero .plate{aspect-ratio:4/5}
+  @keyframes unveil{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+  @media (prefers-reduced-motion:reduce){.hero figure{animation:none}}
+  @media (max-width:820px){
+    .hero{min-height:0}
+    .hero .intro,.hero figure{grid-column:1/-1;grid-row:auto}
+    .hero figure{margin-top:2.2rem;max-width:420px}
+  }
+
+  /* ---------- video ---------- */
+  .video{background:var(--su)}
+  .vid{margin-top:2.6rem;display:grid;grid-template-columns:1fr;gap:1rem}
+  .screen{position:relative;aspect-ratio:16/9;background:#26396b;display:grid;place-items:center;overflow:hidden}
+  .screen svg.bg{position:absolute;inset:0;width:100%;height:100%}
+  .play{position:relative;width:88px;height:88px;border-radius:50%;border:0;background:var(--su);cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+  .play:hover{transform:scale(1.07)}
+  .play::before{content:"";margin-left:6px;border-left:24px solid var(--lam);border-top:15px solid transparent;border-bottom:15px solid transparent}
+  .scrub{height:3px;background:#cdd7cf;position:relative}
+  .scrub i{position:absolute;inset:0 auto 0 0;width:0;background:var(--dong)}
+  .vid .label{margin-top:0}
+
+  /* ---------- archive wall ---------- */
+  .wall{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:clamp(1rem,3vw,2.6rem);align-items:end;margin-top:3.5rem}
+  .wall a.piece{text-decoration:none;display:block}
+  .wall .plate{transition:box-shadow .2s}
+  .wall a.piece:hover .plate{box-shadow:0 18px 30px -18px rgba(29,42,41,.45)}
+  .wall a.piece:hover strong{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--dong)}
+  .piece:nth-child(1) .plate{aspect-ratio:4/5}
+  .piece:nth-child(2) .plate{aspect-ratio:3/2}
+  .piece:nth-child(3) .plate{aspect-ratio:1}
+  .more{margin-top:3.5rem}
+  @media (max-width:820px){.wall{grid-template-columns:1fr;max-width:460px}}
+
+  /* ---------- three rooms ---------- */
+  .rooms{background:var(--su)}
+  .room-list{margin-top:3rem;display:grid;gap:.6rem}
+  .room{display:grid;grid-template-columns:150px 1fr auto;gap:2rem;align-items:center;padding:1.4rem 1.6rem;background:var(--men);text-decoration:none;transition:background .2s,color .2s}
+  .room .sw{aspect-ratio:4/3}
+  .room h3{font:300 clamp(1.7rem,3vw,2.4rem)/1.1 var(--serif)}
+  .room p{margin-top:.4rem;color:var(--nhat);max-width:46ch;transition:color .2s}
+  .room .go{font-weight:500;color:var(--lam);white-space:nowrap;transition:color .2s}
+  .room:hover{background:var(--lam);color:var(--su)}
+  .room:hover p,.room:hover .go{color:#dbe4f5}
+  @media (max-width:820px){.room{grid-template-columns:1fr;gap:1rem}.room .sw{max-width:150px}}
+
+  /* ---------- about ---------- */
+  .about .inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem)}
+  .statement{font:300 clamp(1.5rem,2.4vw,2rem)/1.35 var(--serif)}
+  .statement + p{margin-top:1.2rem;color:var(--nhat);max-width:46ch}
+  .crew{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;align-self:start}
+  .crew li{display:grid;grid-template-columns:72px 1fr;gap:1.1rem;align-items:center;background:var(--su);padding:.8rem}
+  .crew .av{width:72px;height:72px;background:var(--coi);position:relative;overflow:hidden}
+  .crew li:nth-child(2) .av{background:var(--lam)}
+  .crew li:nth-child(3) .av{background:var(--dong)}
+  .crew li:nth-child(4) .av{background:#5d7a8c}
+  .crew .av svg{position:absolute;inset:14% 14% 0}
+  .crew b{display:block;font:400 1.15rem/1.2 var(--serif)}
+  .crew span{display:block;font-size:.88rem;color:var(--nhat);line-height:1.45}
+  @media (max-width:860px){.about .inner{grid-template-columns:1fr}}
+
+  /* ---------- contribute ---------- */
+  .give{background:var(--su)}
+  .give .cols{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4rem);margin-top:3rem;align-items:start}
+  fieldset{border:0;margin:0;padding:0;display:grid;gap:.5rem}
+  legend{position:absolute;left:-9999px}
+  .opt{position:relative;display:block;cursor:pointer}
+  .opt input{position:absolute;opacity:0;inset:0}
+  .opt .t{display:block;padding:1rem 1.2rem;background:var(--men);border-left:4px solid transparent;transition:background .15s,border-color .15s}
+  .opt b{display:block;font:400 1.3rem/1.2 var(--serif)}
+  .opt .d{display:none;margin-top:.5rem;font-size:.95rem;color:var(--nhat)}
+  .opt input:checked + .t{border-color:var(--dong);background:#d6e1d8}
+  .opt input:checked + .t .d{display:block}
+  .opt input:focus-visible + .t{outline:3px solid var(--lam);outline-offset:2px}
+  form.slip{background:var(--men);padding:clamp(1.3rem,3vw,2.2rem);display:grid;gap:1.1rem}
+  form.slip h3{font:300 1.7rem/1.15 var(--serif)}
+  label.f{display:grid;gap:.35rem;font-weight:500;font-size:.95rem}
+  .f input,.f textarea{font:400 1rem var(--sans);padding:.8rem .9rem;border:0;border-bottom:2px solid var(--coi);background:var(--su);color:var(--muc);border-radius:0;width:100%}
+  .f input:focus,.f textarea:focus{outline:none;border-bottom-color:var(--lam)}
+  .f textarea{min-height:120px;resize:vertical}
+  .status{min-height:1.5em;color:var(--lam);font-weight:500}
+  .slip .btn{justify-self:start}
+  @media (max-width:860px){.give .cols{grid-template-columns:1fr}}
+
+  /* ---------- feedback ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,3vw,2.6rem);margin-top:3rem}
+  blockquote{margin:0}
+  blockquote::before{content:"“";display:block;font:300 4.5rem/.7 var(--serif);color:var(--dong)}
+  blockquote p{font:300 1.35rem/1.4 var(--serif);margin-top:.4rem}
+  blockquote footer{margin-top:1.2rem;font-size:.9rem;color:var(--nhat)}
+  @media (max-width:860px){.quotes{grid-template-columns:1fr;max-width:520px}}
+
+  /* ---------- footer ---------- */
+  .site-foot{background:var(--muc);color:#d3ddd5;padding:4rem clamp(1.25rem,5vw,5rem) 2.5rem}
+  .site-foot .inner{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
+  .site-foot .big{font:300 2.2rem/1 var(--serif);color:var(--su)}
+  .site-foot h3{font:400 1.1rem var(--serif);color:var(--su);margin-bottom:.6rem}
+  .site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem;font-size:.95rem}
+  .site-foot p{margin-top:.8rem;max-width:34ch;font-size:.95rem}
+  .site-foot .fine{max-width:1000px;margin:3rem auto 0;font-size:.82rem;opacity:.7}
+  @media (max-width:760px){.site-foot .inner{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<aside class="rail">
+  <a class="brand" href="#trang-chu"><span class="logo" aria-hidden="true">Logo<br>tạm</span>Mạch Nghề</a>
+  <nav aria-label="Mục lục trang">
+    <ol>
+      <li><a class="nav" href="#trang-chu">Trang chủ</a></li>
+      <li><a class="nav" href="#kho-tang-so">Kho tàng số</a></li>
+      <li><a class="nav" href="#tham-gia">Học cùng nghệ nhân</a></li>
+      <li><a class="nav" href="#tham-gia">Cuộc thi sáng tạo</a></li>
+      <li><a class="nav" href="#ve-chung-toi">Về chúng tôi</a></li>
+      <li><a class="nav" href="#dong-gop">Đóng góp</a></li>
+      <li><a class="nav" href="#phan-hoi">Phản hồi</a></li>
+    </ol>
+  </nav>
+  <p class="foot">Dự án sinh viên về làng nghề truyền thống Việt Nam.</p>
+</aside>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="trang-chu" data-spy>
+    <div class="inner">
+      <h1>Mạch Nghề</h1>
+      <div class="intro">
+        <p class="slogan">Giữ mạch nghề, nối tiếp làng nghề.</p>
+        <p class="d">Đọc câu chuyện của từng làng nghề, học làm cùng nghệ nhân và sáng tạo từ họa tiết, chất liệu truyền thống.</p>
+        <div class="actions">
+          <a class="btn" href="#kho-tang-so">Khám phá câu chuyện</a>
+          <a class="btn ghost" href="#tham-gia">Cùng tham gia</a>
+        </div>
+      </div>
+      <figure>
+        <div class="plate" role="img" aria-label="Ảnh chủ đạo tạm: hoa văn đan cói">
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <pattern id="weave" width="40" height="40" patternUnits="userSpaceOnUse">
+                <rect width="40" height="40" fill="#8fa586"/>
+                <rect width="20" height="20" fill="#7C9373"/><rect x="20" y="20" width="20" height="20" fill="#7C9373"/>
+                <path d="M0 0H40M0 20H40M0 40H40M0 0V40M20 0V40M40 0V40" stroke="#5f7757" stroke-width="1.5" fill="none"/>
+              </pattern>
+            </defs>
+            <rect width="400" height="500" fill="url(#weave)"/>
+            <circle cx="200" cy="250" r="130" fill="#FAFBF8" opacity=".92"/>
+            <circle cx="200" cy="250" r="100" fill="none" stroke="#A3722B" stroke-width="3"/>
+            <circle cx="200" cy="250" r="66" fill="none" stroke="#A3722B" stroke-width="3"/>
+            <circle cx="200" cy="250" r="32" fill="#2D4E8F"/>
+          </svg>
+        </div>
+        <figcaption class="label"><strong>Ảnh chủ đạo</strong><span class="ph-note">Placeholder: sẽ thay bằng ảnh làng nghề thật</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="video" aria-labelledby="h-video">
+    <div class="inner">
+      <h2 id="h-video">Làng nghề kể chuyện bằng đôi tay</h2>
+      <p class="lede">Xem video giới thiệu để biết Mạch Nghề bắt đầu từ đâu và bạn có thể làm gì cùng dự án.</p>
+      <div class="vid">
+        <div class="screen">
+          <svg class="bg" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><pattern id="wv" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 Q4 0 8 8 T16 8" fill="none" stroke="#3a5199" stroke-width="1"/></pattern></defs>
+            <rect width="160" height="90" fill="url(#wv)"/>
+          </svg>
+          <button class="play" id="play" type="button" aria-label="Phát video giới thiệu"></button>
+        </div>
+        <div class="scrub" aria-hidden="true"><i></i></div>
+        <p class="label" id="vnote" role="status"><span class="ph-note">Placeholder:</span> chưa có video thật.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHIVE PREVIEW -->
+  <section class="archive" id="kho-tang-so" data-spy aria-labelledby="h-archive">
+    <div class="inner">
+      <h2 id="h-archive">Từ kho tàng số: khám phá câu chuyện làng nghề</h2>
+      <p class="lede">Ba bài mở đầu cho bảy bài viết về sáu làng nghề và bức tranh chung của làng nghề Việt Nam.</p>
+      <div class="wall">
+        <a class="piece" href="#">
+          <div class="plate"><svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="400" fill="#c6d3bd"/>
+            <g stroke="#7C9373" stroke-width="10" stroke-linecap="round"><path d="M40 400 V90"/><path d="M90 400 V50"/><path d="M140 400 V120"/><path d="M190 400 V30"/><path d="M240 400 V100"/><path d="M290 400 V60"/></g>
+            <rect y="330" width="320" height="70" fill="#a9bc9f"/>
+          </svg></div>
+          <div class="label"><strong>Làng nghề mỹ nghệ cói Kim Sơn</strong>
+            <dl><dt>Địa điểm</dt><dd>Ninh Bình</dd><dt>Chất liệu</dt><dd>Cói</dd><dt>Thời lượng</dt><dd>3 phút đọc</dd></dl>
+            <span class="ph-note">Ảnh và tóm tắt tạm</span></div>
+        </a>
+        <a class="piece" href="#">
+          <div class="plate"><svg viewBox="0 0 450 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="450" height="300" fill="#2D4E8F"/>
+            <path d="M0 120 Q56 96 112 120 T225 120 T337 120 T450 120 V300 H0Z" fill="#3b61a8"/>
+            <path d="M0 190 Q56 166 112 190 T225 190 T337 190 T450 190 V300 H0Z" fill="#26447d"/>
+            <circle cx="300" cy="170" r="34" fill="#FAFBF8"/><circle cx="289" cy="159" r="9" fill="#fff" opacity=".7"/>
+          </svg></div>
+          <div class="label"><strong>Làng nuôi cấy ngọc trai Vân Đồn</strong>
+            <dl><dt>Địa điểm</dt><dd>Quảng Ninh</dd><dt>Chất liệu</dt><dd>Ngọc trai</dd><dt>Thời lượng</dt><dd>3 phút đọc</dd></dl>
+            <span class="ph-note">Ảnh và tóm tắt tạm</span></div>
+        </a>
+        <a class="piece" href="#">
+          <div class="plate"><svg viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="320" height="320" fill="#ead9bb"/>
+            <circle cx="160" cy="160" r="130" fill="#d9bd8c"/>
+            <g fill="none" stroke="#A3722B" stroke-width="3"><circle cx="160" cy="160" r="104"/><circle cx="160" cy="160" r="78"/><circle cx="160" cy="160" r="52"/><circle cx="160" cy="160" r="26"/></g>
+          </svg></div>
+          <div class="label"><strong>Làng nón Tây Hồ</strong>
+            <dl><dt>Địa điểm</dt><dd>Thừa Thiên Huế</dd><dt>Chất liệu</dt><dd>Lá nón</dd><dt>Thời lượng</dt><dd>3 phút đọc</dd></dl>
+            <span class="ph-note">Ảnh và tóm tắt tạm</span></div>
+        </a>
+      </div>
+      <p class="more"><a class="btn" href="#">Khám phá thêm các làng nghề</a></p>
+    </div>
+  </section>
+
+  <!-- THREE ROOMS -->
+  <section class="rooms" id="tham-gia" aria-labelledby="h-rooms">
+    <div class="inner">
+      <h2 id="h-rooms">Không chỉ là tìm hiểu. Cùng tham gia, cùng tiếp nối.</h2>
+      <div class="room-list">
+        <a class="room" href="#">
+          <svg class="sw" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#c6d3bd"/><g stroke="#7C9373" stroke-width="7" stroke-linecap="round"><path d="M20 90V25M45 90V15M70 90V30M95 90V18"/></g></svg>
+          <div><h3>Kho tàng số</h3><p>Bảy bài viết về sáu làng nghề và thực trạng làng nghề Việt Nam, kèm hình ảnh minh họa.</p></div>
+          <span class="go">Đọc bài viết</span>
+        </a>
+        <a class="room" href="#">
+          <svg class="sw" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#d6dff0"/><path d="M30 34H90Q94 70 74 80H46Q26 70 30 34Z" fill="#2D4E8F"/><path d="M40 34Q60 10 80 34" fill="none" stroke="#2D4E8F" stroke-width="5"/></svg>
+          <div><h3>Học cùng nghệ nhân</h3><p>Workshop gồm bốn hoạt động, đi từ câu chuyện làng nghề đến trải nghiệm làm nghề tại các trạm.</p></div>
+          <span class="go">Xem workshop</span>
+        </a>
+        <a class="room" href="#">
+          <svg class="sw" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#ead9bb"/><circle cx="60" cy="45" r="32" fill="#d9bd8c"/><g fill="none" stroke="#A3722B" stroke-width="3"><circle cx="60" cy="45" r="22"/><circle cx="60" cy="45" r="11"/></g></svg>
+          <div><h3>Cuộc thi sáng tạo</h3><p>Biến hoa văn, chất liệu và kỹ thuật truyền thống thành sản phẩm của riêng bạn, rồi gửi bài dự thi.</p></div>
+          <span class="go">Xem cuộc thi</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="ve-chung-toi" data-spy aria-labelledby="h-about">
+    <div class="inner">
+      <div>
+        <h2 id="h-about">Về chúng tôi</h2>
+        <p class="statement" style="margin-top:2rem">Mạch Nghề là dự án của một nhóm sinh viên muốn kể lại câu chuyện làng nghề truyền thống Việt Nam bằng bài viết, trải nghiệm và sáng tạo.</p>
+        <p>Đoạn giới thiệu tạm. Nhóm sẽ thay bằng nội dung thật.</p>
+      </div>
+      <ul class="crew" aria-label="Đội ngũ thực hiện">
+        <li><div class="av" role="img" aria-label="Ảnh thành viên tạm"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#FAFBF8" opacity=".85"/><path d="M8 100 Q8 62 50 62 T92 100Z" fill="#FAFBF8" opacity=".85"/></svg></div><div><b>Họ và tên</b><span>Khoa đang học</span><span>email@example.com</span></div></li>
+        <li><div class="av" role="img" aria-label="Ảnh thành viên tạm"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#FAFBF8" opacity=".85"/><path d="M8 100 Q8 62 50 62 T92 100Z" fill="#FAFBF8" opacity=".85"/></svg></div><div><b>Họ và tên</b><span>Khoa đang học</span><span>email@example.com</span></div></li>
+        <li><div class="av" role="img" aria-label="Ảnh thành viên tạm"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#FAFBF8" opacity=".85"/><path d="M8 100 Q8 62 50 62 T92 100Z" fill="#FAFBF8" opacity=".85"/></svg></div><div><b>Họ và tên</b><span>Khoa đang học</span><span>email@example.com</span></div></li>
+        <li><div class="av" role="img" aria-label="Ảnh thành viên tạm"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#FAFBF8" opacity=".85"/><path d="M8 100 Q8 62 50 62 T92 100Z" fill="#FAFBF8" opacity=".85"/></svg></div><div><b>Họ và tên</b><span>Khoa đang học</span><span>email@example.com</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTRIBUTE -->
+  <section class="give" id="dong-gop" data-spy aria-labelledby="h-give">
+    <div class="inner">
+      <h2 id="h-give">Mỗi đóng góp đều có giá trị. Bạn có thể tiếp sức bằng cách nào?</h2>
+      <div class="cols">
+        <fieldset>
+          <legend>Chọn cách đóng góp</legend>
+          <label class="opt"><input type="radio" name="kind" value="noi-dung" form="give-form" checked><span class="t"><b>Nội dung và truyền thông</b><span class="d">Viết bài, biên dịch, cung cấp tư liệu, hình ảnh, video hoặc giúp quảng bá dự án.</span></span></label>
+          <label class="opt"><input type="radio" name="kind" value="thiet-ke" form="give-form"><span class="t"><b>Thiết kế và phát triển sản phẩm</b><span class="d">Đề xuất ý tưởng, cải tiến hoặc sản phẩm mới từ họa tiết, chất liệu và kỹ thuật truyền thống.</span></span></label>
+          <label class="opt"><input type="radio" name="kind" value="ket-noi" form="give-form"><span class="t"><b>Kết nối và hợp tác</b><span class="d">Giới thiệu nghệ nhân, làng nghề, tổ chức hoặc đối tác có thể hỗ trợ dự án.</span></span></label>
+          <label class="opt"><input type="radio" name="kind" value="phan-hoi" form="give-form"><span class="t"><b>Phản hồi về website</b><span class="d">Góp ý về giao diện, bố cục, nội dung, tính năng và trải nghiệm sử dụng.</span></span></label>
+        </fieldset>
+        <form class="slip" id="give-form" data-fake>
+          <h3>Gửi đóng góp của bạn</h3>
+          <label class="f">Họ và tên<input name="name" required autocomplete="name"></label>
+          <label class="f">Email<input type="email" name="email" required autocomplete="email"></label>
+          <label class="f">Nội dung<textarea name="msg" required></textarea></label>
+          <button class="btn" type="submit">Gửi đóng góp</button>
+          <p class="status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="phan-hoi" data-spy aria-labelledby="h-fb">
+    <div class="inner">
+      <h2 id="h-fb">Mọi người nói gì về Mạch Nghề</h2>
+      <div class="quotes">
+        <blockquote><p>Phản hồi của người dùng sẽ hiển thị ở đây.</p><footer>Tên người phản hồi, vai trò <span class="ph-note">(nội dung tạm)</span></footer></blockquote>
+        <blockquote><p>Phản hồi của người dùng sẽ hiển thị ở đây.</p><footer>Tên người phản hồi, vai trò <span class="ph-note">(nội dung tạm)</span></footer></blockquote>
+        <blockquote><p>Phản hồi của người dùng sẽ hiển thị ở đây.</p><footer>Tên người phản hồi, vai trò <span class="ph-note">(nội dung tạm)</span></footer></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="inner">
+      <div><p class="big">Mạch Nghề</p><p>Giữ mạch nghề, nối tiếp làng nghề.</p></div>
+      <div><h3>Khám phá</h3><ul><li><a href="#">Kho tàng số</a></li><li><a href="#">Học cùng nghệ nhân</a></li><li><a href="#">Cuộc thi sáng tạo</a></li></ul></div>
+      <div><h3>Liên hệ</h3><ul><li>email@example.com</li><li>Số điện thoại (placeholder)</li><li>Trường, khoa (placeholder)</li></ul></div>
+    </div>
+    <p class="fine">Bản mẫu giao diện: ảnh, video và nội dung đang là placeholder.</p>
+  </footer>
+</main>
+
+<script>
+  // scroll-spy for the left index
+  const links = [...document.querySelectorAll('a.nav')];
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  // workshop and contest share the teaser section until their own pages exist
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      links.forEach(l => l.removeAttribute('aria-current'));
+      const l = map.get(en.target.id);
+      if (l) l.setAttribute('aria-current', 'true');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('[data-spy]').forEach(s => spy.observe(s));
+  // video placeholder
+  document.getElementById('play').addEventListener('click', () => {
+    document.getElementById('vnote').innerHTML = '<span class="ph-note">Placeholder:</span> chưa có video thật. Video giới thiệu sẽ được chèn tại đây.';
+  });
+  // fake submit: nothing is sent anywhere
+  document.querySelectorAll('form[data-fake]').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    f.querySelector('.status').textContent = 'Đã nhận (bản mẫu). Nội dung chưa được gửi đi đâu cả.';
+    f.reset();
+  }));
+</script>
+</body>
+</html>

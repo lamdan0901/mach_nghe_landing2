@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mạch Nghề – Phương án A: Tranh khắc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dieu:#EDF0EB;
+    --muc:#15182E;
+    --son:#D43D27;
+    --nghe:#F2B632;
+    --cham:#2C3C95;
+    --la:#2E8B57;
+    --trang:#FFFDF6;
+    --line:3px solid var(--muc);
+    --display:'Baloo 2','Be Vietnam Pro',system-ui,sans-serif;
+    --body:'Be Vietnam Pro',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--dieu);color:var(--muc);font-family:var(--body);font-size:1.0625rem;line-height:1.65}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  h1,h2,h3,p{margin:0}
+  :focus-visible{outline:4px solid var(--cham);outline-offset:3px}
+  .wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+
+  /* ---------- placeholder marker ---------- */
+  .ph{position:relative;overflow:hidden}
+  .ph-tag{position:absolute;left:10px;bottom:10px;background:var(--trang);border:2px solid var(--muc);padding:.1rem .6rem;font-size:.78rem;font-weight:600;line-height:1.5}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-block;font:600 1rem/1 var(--body);padding:.95rem 1.4rem;border:var(--line);background:var(--son);color:var(--trang);text-decoration:none;box-shadow:5px 5px 0 var(--muc);cursor:pointer;transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--muc)}
+  .btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--muc)}
+  .btn.alt{background:var(--trang);color:var(--muc)}
+  .btn.nghe{background:var(--nghe);color:var(--muc)}
+
+  /* ---------- header ---------- */
+  header.top{position:sticky;top:0;z-index:20;background:var(--dieu);border-bottom:var(--line)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+  .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:800 1.5rem/1 var(--display)}
+  .logo{width:44px;height:44px;border:var(--line);background:var(--nghe);display:grid;place-items:center;font:800 .62rem/1.1 var(--body);text-align:center;transform:rotate(-4deg)}
+  nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+  nav a{display:block;padding:.45rem .7rem;text-decoration:none;font-weight:500;font-size:.93rem;border:2px solid transparent}
+  nav a:hover,nav a[aria-current]{border-color:var(--muc);background:var(--nghe)}
+  .menu-btn{display:none;font:600 .95rem var(--body);padding:.5rem .9rem;border:var(--line);background:var(--trang);cursor:pointer}
+  @media (max-width:1020px){
+    .menu-btn{display:block}
+    nav{position:absolute;left:0;right:0;top:100%;background:var(--dieu);border-bottom:var(--line);display:none}
+    nav.open{display:block}
+    nav ul{flex-direction:column;padding:.8rem 1.25rem 1.2rem}
+    nav a{padding:.7rem .4rem;font-size:1.05rem}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:3.5rem 0 4.5rem}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+  h1.mark{font:800 clamp(5.2rem,15vw,11.5rem)/.82 var(--display);color:var(--son);letter-spacing:-.02em;
+    text-shadow:7px 7px 0 var(--nghe),14px 14px 0 var(--muc);animation:print .9s cubic-bezier(.2,.9,.3,1) both}
+  @keyframes print{
+    0%{text-shadow:0 0 0 var(--nghe),0 0 0 var(--muc);transform:translateY(10px)}
+    55%{text-shadow:0 0 0 var(--nghe),0 0 0 var(--muc);transform:translateY(0)}
+    100%{text-shadow:7px 7px 0 var(--nghe),14px 14px 0 var(--muc)}
+  }
+  .slogan{font:600 clamp(1.5rem,3vw,2.15rem)/1.15 var(--display);margin-top:2.6rem;max-width:20ch}
+  .lede{margin-top:1rem;max-width:46ch}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+  .hero-art{border:var(--line);box-shadow:12px 12px 0 var(--cham);transform:rotate(1.6deg);background:#F7D774}
+  .hero-art svg{width:100%;height:auto}
+  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:460px}}
+  @media (prefers-reduced-motion:reduce){h1.mark{animation:none}}
+
+  .zig{height:16px;--c:var(--muc);background:
+    linear-gradient(135deg,var(--c) 25%,transparent 25%) -8px 0/16px 16px,
+    linear-gradient(225deg,var(--c) 25%,transparent 25%) -8px 0/16px 16px}
+
+  /* ---------- sections ---------- */
+  section{padding:4.5rem 0}
+  h2{font:800 clamp(2rem,4.6vw,3.4rem)/1.02 var(--display);letter-spacing:-.01em}
+  .sec-lede{max-width:52ch;margin-top:.9rem}
+
+  /* video */
+  .video{background:var(--cham);color:var(--trang)}
+  .video .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:center}
+  .video h2{color:var(--nghe)}
+  .player{position:relative;aspect-ratio:16/9;border:var(--line);box-shadow:10px 10px 0 var(--muc);background:
+    radial-gradient(circle at 78% 30%,var(--son) 0 14%,transparent 14.4%),
+    linear-gradient(180deg,#F7D774 0 62%,var(--la) 62% 100%);display:grid;place-items:center}
+  .play{width:96px;height:96px;border-radius:50%;border:var(--line);background:var(--trang);cursor:pointer;display:grid;place-items:center;box-shadow:5px 5px 0 var(--muc);transition:transform .12s}
+  .play:hover{transform:scale(1.06)}
+  .play::before{content:"";margin-left:8px;border-left:30px solid var(--son);border-top:19px solid transparent;border-bottom:19px solid transparent}
+  .player .note{position:absolute;inset:auto 0 0 0;padding:.7rem 1rem;background:var(--trang);color:var(--muc);border-top:var(--line);font-weight:600;font-size:.95rem}
+  @media (max-width:860px){.video .wrap{grid-template-columns:1fr}.player{min-height:250px}}
+
+  /* articles */
+  .archive .head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;padding-bottom:.8rem}
+  .card{background:var(--trang);border:var(--line);text-decoration:none;display:flex;flex-direction:column;box-shadow:8px 8px 0 var(--c)}
+  .card:nth-child(1){--c:var(--la);transform:rotate(-1.2deg)}
+  .card:nth-child(2){--c:var(--cham);transform:translateY(1.4rem) rotate(.8deg)}
+  .card:nth-child(3){--c:var(--nghe);transform:rotate(-.5deg)}
+  .card .ph{aspect-ratio:3/2;border-bottom:var(--line)}
+  .card .ph svg{width:100%;height:100%}
+  .card .body{padding:1.1rem 1.2rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .card h3{font:800 1.45rem/1.12 var(--display)}
+  .card p{font-size:.97rem}
+  .card .meta{font-size:.88rem;font-weight:600;margin-top:auto;padding-top:.4rem}
+  .card:hover h3{text-decoration:underline;text-decoration-thickness:3px}
+  @media (max-width:860px){.cards{grid-template-columns:1fr;max-width:460px}.card:nth-child(n){transform:none}}
+
+  /* three paths */
+  .paths{background:var(--nghe);border-block:var(--line)}
+  .paths h2{max-width:16ch}
+  .path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:3rem;align-items:start}
+  .path{border:var(--line);padding:1.6rem;display:flex;flex-direction:column;gap:1rem;box-shadow:8px 8px 0 var(--muc);min-height:340px}
+  .path:nth-child(1){background:var(--son);color:var(--trang)}
+  .path:nth-child(2){background:var(--cham);color:var(--trang);margin-top:2rem}
+  .path:nth-child(3){background:var(--trang);margin-top:4rem}
+  .path svg{width:64px;height:64px}
+  .path h3{font:800 1.8rem/1.05 var(--display)}
+  .path p{flex:1}
+  .path .btn{align-self:flex-start;background:var(--trang);color:var(--muc)}
+  .path:nth-child(3) .btn{background:var(--son);color:var(--trang)}
+  @media (max-width:900px){.path-grid{grid-template-columns:1fr;max-width:460px}.path:nth-child(n){margin-top:0;min-height:0}}
+
+  /* about */
+  .about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem}
+  .about .text p{margin-top:1.1rem;max-width:50ch}
+  .team{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+  .member{background:var(--trang);border:var(--line);box-shadow:6px 6px 0 var(--muc)}
+  .member .ph{aspect-ratio:1;border-bottom:var(--line)}
+  .member:nth-child(1) .ph{background:var(--nghe)}
+  .member:nth-child(2) .ph{background:var(--son)}
+  .member:nth-child(3) .ph{background:var(--la)}
+  .member:nth-child(4) .ph{background:var(--cham)}
+  .member .ph svg{position:absolute;inset:12% 12% 0}
+  .member .info{padding:.8rem 1rem 1rem;font-size:.92rem;line-height:1.45}
+  .member strong{display:block;font:800 1.15rem/1.2 var(--display)}
+  @media (max-width:900px){.about .wrap{grid-template-columns:1fr}}
+  @media (max-width:420px){.team{grid-template-columns:1fr}}
+
+  /* contribute */
+  .give{background:var(--la);color:var(--trang);border-block:var(--line)}
+  .give h2{max-width:20ch}
+  .give-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.6rem;align-items:start}
+  fieldset{border:0;padding:0;margin:0;display:grid;gap:.9rem}
+  legend{font:800 1.3rem var(--display);margin-bottom:.8rem;padding:0}
+  .opt{position:relative;display:block}
+  .opt input{position:absolute;opacity:0;inset:0}
+  .opt span{display:block;background:var(--trang);color:var(--muc);border:var(--line);padding:.9rem 1.1rem;box-shadow:5px 5px 0 var(--muc);font-size:.95rem;line-height:1.5}
+  .opt b{display:block;font:800 1.15rem/1.2 var(--display)}
+  .opt input:checked+span{background:var(--nghe)}
+  .opt input:focus-visible+span{outline:4px solid var(--trang);outline-offset:3px}
+  form.slip{background:var(--trang);color:var(--muc);border:var(--line);box-shadow:10px 10px 0 var(--muc);padding:1.6rem;display:grid;gap:1.1rem}
+  form.slip h3{font:800 1.5rem var(--display)}
+  label.f{display:grid;gap:.35rem;font-weight:600;font-size:.95rem}
+  .f input,.f textarea{font:400 1rem var(--body);padding:.75rem .85rem;border:var(--line);background:var(--dieu);color:var(--muc);border-radius:0;width:100%}
+  .f textarea{min-height:120px;resize:vertical}
+  .status{min-height:1.5em;font-weight:600;color:var(--cham)}
+  @media (max-width:900px){.give-grid{grid-template-columns:1fr}}
+
+  /* feedback */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem;margin-top:3rem}
+  .quote{background:var(--trang);border:var(--line);padding:1.4rem 1.4rem 1.2rem;position:relative;box-shadow:6px 6px 0 var(--son)}
+  .quote::after{content:"";position:absolute;left:28px;bottom:-22px;width:20px;height:20px;background:var(--trang);border-right:var(--line);border-bottom:var(--line);transform:rotate(45deg) translate(-8px,-8px)}
+  .quote p{font-size:1.02rem}
+  .quote cite{display:block;margin-top:2.2rem;font-style:normal;font-weight:600;font-size:.92rem}
+  .quote .tag{display:inline-block;margin-top:.8rem;font-size:.78rem;font-weight:600;border:2px solid var(--muc);padding:0 .5rem;background:var(--nghe)}
+  @media (max-width:900px){.quotes{grid-template-columns:1fr;max-width:520px}}
+
+  /* footer */
+  footer{background:var(--muc);color:var(--dieu);padding:3.5rem 0 2.5rem}
+  footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2.5rem}
+  footer .brand{color:var(--nghe)}
+  footer h3{font:800 1.15rem var(--display);color:var(--nghe);margin-bottom:.6rem}
+  footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem;font-size:.95rem}
+  footer p{font-size:.95rem;max-width:36ch;margin-top:1rem}
+  .copy{margin-top:2.5rem;font-size:.85rem;opacity:.75}
+  @media (max-width:800px){footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">Logo<br>tạm</span>Mạch Nghề</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Chính">
+      <ul>
+        <li><a href="#top" aria-current="page">Trang chủ</a></li>
+        <li><a href="#ve-chung-toi">Về chúng tôi</a></li>
+        <li><a href="#">Kho tàng số</a></li>
+        <li><a href="#">Học cùng nghệ nhân</a></li>
+        <li><a href="#">Cuộc thi sáng tạo</a></li>
+        <li><a href="#dong-gop">Đóng góp</a></li>
+        <li><a href="#phan-hoi">Phản hồi</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="mark">Mạch<br>Nghề</h1>
+        <p class="slogan">Giữ mạch nghề, nối tiếp làng nghề.</p>
+        <p class="lede">Dự án của sinh viên về những làng nghề truyền thống Việt Nam: đọc câu chuyện, học làm cùng nghệ nhân và sáng tạo từ chính hoa văn, chất liệu của làng.</p>
+        <div class="actions">
+          <a class="btn" href="#kho-tang">Khám phá câu chuyện</a>
+          <a class="btn alt" href="#cung-tham-gia">Cùng tham gia</a>
+        </div>
+      </div>
+      <div class="hero-art ph" role="img" aria-label="Ảnh chủ đạo tạm: nón lá trên cánh đồng">
+        <svg viewBox="0 0 420 500" aria-hidden="true">
+          <rect width="420" height="500" fill="#F7D774"/>
+          <circle cx="300" cy="140" r="66" fill="#D43D27" stroke="#15182E" stroke-width="5"/>
+          <path d="M0 290 Q110 210 210 275 T420 250 V500 H0Z" fill="#1F6E43" stroke="#15182E" stroke-width="5"/>
+          <path d="M0 340 Q120 290 230 335 T420 320 V500 H0Z" fill="#2E8B57" stroke="#15182E" stroke-width="5"/>
+          <g stroke="#15182E" stroke-width="3" fill="none" opacity=".55">
+            <path d="M20 380 Q130 350 240 378 T410 362"/><path d="M0 410 Q120 382 250 408 T420 396"/>
+          </g>
+          <path d="M0 440 Q70 424 140 440 T280 440 T420 440 V500 H0Z" fill="#2C3C95" stroke="#15182E" stroke-width="5"/>
+          <path d="M70 372 L190 205 L310 372 Q190 410 70 372Z" fill="#FFFDF6" stroke="#15182E" stroke-width="6" stroke-linejoin="round"/>
+          <g stroke="#15182E" stroke-width="3.5" fill="none" stroke-linecap="round">
+            <path d="M104 358 Q190 386 276 358"/><path d="M128 321 Q190 342 252 321"/><path d="M154 284 Q190 297 226 284"/>
+          </g>
+          <path d="M190 205 L190 372" stroke="#D43D27" stroke-width="5"/>
+          <path d="M120 372 Q190 440 260 372" fill="none" stroke="#D43D27" stroke-width="5"/>
+        </svg>
+        <span class="ph-tag">Ảnh chủ đạo (placeholder)</span>
+      </div>
+    </div>
+  </div>
+  <div class="zig" aria-hidden="true"></div>
+
+  <!-- VIDEO -->
+  <section class="video" aria-labelledby="h-video">
+    <div class="wrap">
+      <div>
+        <h2 id="h-video">Làng nghề kể chuyện bằng đôi tay</h2>
+        <p class="sec-lede">Xem video giới thiệu để biết Mạch Nghề bắt đầu từ đâu và bạn có thể làm gì cùng dự án.</p>
+      </div>
+      <div class="player ph">
+        <button class="play" type="button" aria-label="Phát video giới thiệu"></button>
+        <div class="note" id="vnote" role="status">Video giới thiệu (placeholder). Chưa có video thật.</div>
+      </div>
+    </div>
+  </section>
+  <div class="zig" style="--c:var(--cham);background-color:var(--dieu)" aria-hidden="true"></div>
+
+  <!-- ARCHIVE PREVIEW -->
+  <section class="archive" id="kho-tang" aria-labelledby="h-archive">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 id="h-archive">Từ kho tàng số: khám phá câu chuyện làng nghề</h2>
+          <p class="sec-lede">Ba bài mở đầu cho bảy bài viết về sáu làng nghề và bức tranh chung của làng nghề Việt Nam.</p>
+        </div>
+        <a class="btn nghe" href="#">Khám phá thêm các làng nghề</a>
+      </div>
+      <div class="cards">
+        <a class="card" href="#">
+          <div class="ph">
+            <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="300" height="200" fill="#F7D774"/>
+              <g fill="#2E8B57" stroke="#15182E" stroke-width="3">
+                <path d="M30 200 L52 40 L74 200Z"/><path d="M80 200 L104 60 L126 200Z"/><path d="M132 200 L156 30 L178 200Z"/><path d="M184 200 L208 70 L230 200Z"/><path d="M236 200 L256 50 L278 200Z"/>
+              </g>
+              <path d="M0 170 H300" stroke="#15182E" stroke-width="5"/>
+            </svg>
+            <span class="ph-tag">Ảnh placeholder</span>
+          </div>
+          <div class="body">
+            <h3>Làng nghề mỹ nghệ cói Kim Sơn, Ninh Bình</h3>
+            <p>Từ bó cói trên đồng đến chiếc chiếu, chiếc giỏ làm bằng tay. (Tóm tắt tạm)</p>
+            <span class="meta">3 phút đọc</span>
+          </div>
+        </a>
+        <a class="card" href="#">
+          <div class="ph">
+            <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="300" height="200" fill="#2C3C95"/>
+              <circle cx="220" cy="60" r="28" fill="#F2B632" stroke="#15182E" stroke-width="3"/>
+              <path d="M0 110 Q40 90 80 110 T160 110 T240 110 T320 110 V200 H0Z" fill="#3F52B8" stroke="#15182E" stroke-width="3"/>
+              <circle cx="120" cy="150" r="26" fill="#FFFDF6" stroke="#15182E" stroke-width="4"/>
+              <path d="M108 142 Q114 134 124 136" stroke="#15182E" stroke-width="3" fill="none"/>
+            </svg>
+            <span class="ph-tag">Ảnh placeholder</span>
+          </div>
+          <div class="body">
+            <h3>Làng nuôi cấy ngọc trai Vân Đồn, Quảng Ninh</h3>
+            <p>Nghề nuôi trai lấy ngọc giữa vùng vịnh, và những người giữ nghề. (Tóm tắt tạm)</p>
+            <span class="meta">3 phút đọc</span>
+          </div>
+        </a>
+        <a class="card" href="#">
+          <div class="ph">
+            <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="300" height="200" fill="#D43D27"/>
+              <path d="M70 150 L150 50 L230 150 Q150 178 70 150Z" fill="#FFFDF6" stroke="#15182E" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M96 140 Q150 156 204 140 M118 112 Q150 122 182 112" fill="none" stroke="#15182E" stroke-width="3"/>
+            </svg>
+            <span class="ph-tag">Ảnh placeholder</span>
+          </div>
+          <div class="body">
+            <h3>Làng nón Tây Hồ, Thừa Thiên Huế</h3>
+            <p>Chiếc nón lá được chằm từng lớp lá, từng đường kim. (Tóm tắt tạm)</p>
+            <span class="meta">3 phút đọc</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- THREE PATHS -->
+  <section class="paths" id="cung-tham-gia" aria-labelledby="h-paths">
+    <div class="wrap">
+      <h2 id="h-paths">Không chỉ là tìm hiểu. Cùng tham gia, cùng tiếp nối.</h2>
+      <div class="path-grid">
+        <article class="path">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M6 14 L30 18 V54 L6 50Z"/><path d="M58 14 L34 18 V54 L58 50Z"/></svg>
+          <h3>Đọc kho tàng số</h3>
+          <p>Bảy bài viết về sáu làng nghề và thực trạng làng nghề Việt Nam, kèm hình ảnh minh họa.</p>
+          <a class="btn" href="#">Đọc bài viết</a>
+        </article>
+        <article class="path">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M14 22 H50 Q54 44 40 54 H24 Q10 44 14 22Z"/><path d="M20 22 Q32 8 44 22"/></svg>
+          <h3>Học cùng nghệ nhân</h3>
+          <p>Workshop gồm bốn hoạt động, đi từ câu chuyện làng nghề đến trải nghiệm làm nghề tại các trạm.</p>
+          <a class="btn" href="#">Xem workshop</a>
+        </article>
+        <article class="path">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M32 6 L39 24 L58 25 L43 37 L48 56 L32 46 L16 56 L21 37 L6 25 L25 24Z"/></svg>
+          <h3>Dự thi sáng tạo</h3>
+          <p>Biến hoa văn, chất liệu và kỹ thuật truyền thống thành sản phẩm của riêng bạn, rồi gửi bài dự thi.</p>
+          <a class="btn" href="#">Xem cuộc thi</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="ve-chung-toi" aria-labelledby="h-about">
+    <div class="wrap">
+      <div class="text">
+        <h2 id="h-about">Về chúng tôi</h2>
+        <p>Mạch Nghề là dự án của một nhóm sinh viên muốn kể lại câu chuyện làng nghề truyền thống Việt Nam bằng bài viết, trải nghiệm và sáng tạo. (Đoạn giới thiệu tạm, sẽ thay bằng nội dung của nhóm.)</p>
+        <p>Chúng mình tin rằng một làng nghề được nhớ đến khi có người đọc, người học và người cùng làm tiếp.</p>
+      </div>
+      <div class="team">
+        <figure class="member" style="margin:0">
+          <div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#15182E"/><path d="M8 100 Q8 62 50 62 T92 100Z" fill="#15182E"/></svg><span class="ph-tag">Ảnh tạm</span></div>
+          <figcaption class="info"><strong>Họ và tên</strong>Khoa đang học<br>email@example.com</figcaption>
+        </figure>
+        <figure class="member" style="margin:0">
+          <div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#15182E"/><path d="M8 100 Q8 62 50 62 T92 100Z" fill="#15182E"/></svg><span class="ph-tag">Ảnh tạm</span></div>
+          <figcaption class="info"><strong>Họ và tên</strong>Khoa đang học<br>email@example.com</figcaption>
+        </figure>
+        <figure class="member" style="margin:0">
+          <div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#15182E"/><path d="M8 100 Q8 62 50 62 T92 100Z" fill="#15182E"/></svg><span class="ph-tag">Ảnh tạm</span></div>
+          <figcaption class="info"><strong>Họ và tên</strong>Khoa đang học<br>email@example.com</figcaption>
+        </figure>
+        <figure class="member" style="margin:0">
+          <div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="20" fill="#15182E"/><path d="M8 100 Q8 62 50 62 T92 100Z" fill="#15182E"/></svg><span class="ph-tag">Ảnh tạm</span></div>
+          <figcaption class="info"><strong>Họ và tên</strong>Khoa đang học<br>email@example.com</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTRIBUTE -->
+  <section class="give" id="dong-gop" aria-labelledby="h-give">
+    <div class="wrap">
+      <h2 id="h-give">Mỗi đóng góp đều có giá trị. Bạn có thể tiếp sức bằng cách nào?</h2>
+      <div class="give-grid">
+        <fieldset form="give-form">
+          <legend>Chọn cách đóng góp</legend>
+          <label class="opt"><input type="radio" name="kind" value="noi-dung" form="give-form" checked><span><b>Nội dung và truyền thông</b>Viết bài, biên dịch, cung cấp tư liệu, hình ảnh, video hoặc giúp quảng bá dự án.</span></label>
+          <label class="opt"><input type="radio" name="kind" value="thiet-ke" form="give-form"><span><b>Thiết kế và phát triển sản phẩm</b>Đề xuất ý tưởng, cải tiến hoặc sản phẩm mới từ họa tiết, chất liệu và kỹ thuật truyền thống.</span></label>
+          <label class="opt"><input type="radio" name="kind" value="ket-noi" form="give-form"><span><b>Kết nối và hợp tác</b>Giới thiệu nghệ nhân, làng nghề, tổ chức hoặc đối tác có thể hỗ trợ dự án.</span></label>
+          <label class="opt"><input type="radio" name="kind" value="phan-hoi" form="give-form"><span><b>Phản hồi về website</b>Góp ý về giao diện, bố cục, nội dung, tính năng và trải nghiệm sử dụng.</span></label>
+        </fieldset>
+        <form class="slip" id="give-form" data-fake>
+          <h3>Gửi đóng góp của bạn</h3>
+          <label class="f">Họ và tên<input name="name" required autocomplete="name"></label>
+          <label class="f">Email<input type="email" name="email" required autocomplete="email"></label>
+          <label class="f">Nội dung<textarea name="msg" required></textarea></label>
+          <button class="btn" type="submit">Gửi đóng góp</button>
+          <p class="status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="phan-hoi" aria-labelledby="h-fb">
+    <div class="wrap">
+      <h2 id="h-fb">Mọi người nói gì về Mạch Nghề</h2>
+      <div class="quotes">
+        <blockquote class="quote" style="margin:0"><p>“Phản hồi của người dùng sẽ hiển thị ở đây.”</p><span class="tag">Nội dung tạm</span><cite>Tên người phản hồi, vai trò</cite></blockquote>
+        <blockquote class="quote" style="margin:0"><p>“Phản hồi của người dùng sẽ hiển thị ở đây.”</p><span class="tag">Nội dung tạm</span><cite>Tên người phản hồi, vai trò</cite></blockquote>
+        <blockquote class="quote" style="margin:0"><p>“Phản hồi của người dùng sẽ hiển thị ở đây.”</p><span class="tag">Nội dung tạm</span><cite>Tên người phản hồi, vai trò</cite></blockquote>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true" style="color:var(--muc)">Logo<br>tạm</span>Mạch Nghề</a>
+      <p>Giữ mạch nghề, nối tiếp làng nghề.</p>
+    </div>
+    <div>
+      <h3>Khám phá</h3>
+      <ul><li><a href="#">Kho tàng số</a></li><li><a href="#">Học cùng nghệ nhân</a></li><li><a href="#">Cuộc thi sáng tạo</a></li></ul>
+    </div>
+    <div>
+      <h3>Liên hệ</h3>
+      <ul><li>email@example.com</li><li>Số điện thoại (placeholder)</li><li>Trường, khoa (placeholder)</li></ul>
+    </div>
+  </div>
+  <div class="wrap"><p class="copy">Mạch Nghề, dự án sinh viên. Bản mẫu giao diện: ảnh, video và nội dung đang là placeholder.</p></div>
+</footer>
+
+<script>
+  // mobile menu
+  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('nav');
+  btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+  // video placeholder
+  document.querySelector('.play').addEventListener('click', () => {
+    document.getElementById('vnote').textContent = 'Chưa có video thật. Video giới thiệu sẽ được chèn tại đây.';
+  });
+  // fake submit: nothing is sent anywhere
+  document.querySelectorAll('form[data-fake]').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    f.querySelector('.status').textContent = 'Đã nhận (bản mẫu). Nội dung chưa được gửi đi đâu cả.';
+    f.reset();
+  }));
+</script>
+</body>
+</html>
